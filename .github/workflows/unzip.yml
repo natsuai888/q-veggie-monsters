@@ -14,6 +14,7 @@ jobs:
       - name: Extract zip contents
         run: |
           unzip -o q-veggie-monsters.zip -x '__MACOSX/*' '.github/*' '.git/*'
+          if [ -d q-veggie-monsters ]; then cp -a q-veggie-monsters/. . && rm -rf q-veggie-monsters; fi
           find . -path ./.git -prune -o -type f -print | sort
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
